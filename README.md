@@ -54,5 +54,10 @@ flowchart LR
 - Bridging clock domains: In FPGA designs and other digital circuits where subsystems run at different clock speeds
 
 
+### Design 
+<img width="910" height="518" alt="WhatsApp Image 2026-12-23 at 12 20 57" src="https://github.com/user-attachments/assets/218c6b88-ff5d-41e9-bad6-71a8c433df9d" />
+
+
+
 
 
