@@ -57,6 +57,44 @@ flowchart LR
 ### Design 
 <img width="910" height="518" alt="WhatsApp Image 2026-12-23 at 12 20 57" src="https://github.com/user-attachments/assets/218c6b88-ff5d-41e9-bad6-71a8c433df9d" />
 
+#### Asynchronous FIFO Architecture
+
+The writer works on `wclk` and the reader on `rclk`. These clocks are
+independent. The design has four parts.
+
+- **FIFO memory:** stores the data. `data_in` is written at the location given
+  by the write pointer, and `data_out` is read from the location given by the
+  read pointer.
+
+- **Write pointer handler (`wclk`):** increases the write pointer when `w_en`
+  is high and the FIFO is not full. It produces the binary pointer `b_wptr` to
+  address the memory and the Gray pointer `g_wptr` to send to the read side.
+  It also generates `full`.
+
+- **Read pointer handler (`rclk`):** increases the read pointer when `r_en` is
+  high and the FIFO is not empty. It produces `b_rptr` and `g_rptr`, and
+  generates `empty`.
+
+- **Synchronizers:** two flip-flops in series carry each Gray pointer into the
+  other clock domain, reducing the risk of metastability.
+
+### Flow
+1. Data is written and the write pointer advances.
+2. `g_wptr` passes through two flip-flops clocked by `rclk`, becoming
+   `g_wptr_sync`.
+3. The read side compares it with `g_rptr`. If they are equal, the FIFO is
+   **empty**. Otherwise data can be read.
+4. After a read, `g_rptr` passes through two flip-flops clocked by `wclk`,
+   becoming `g_rptr_sync`.
+5. The write side compares it with `g_wptr`. If only the top two bits differ,
+   the FIFO is **full**.
+
+### Why Gray code?
+Only one bit changes between consecutive values, so the other clock sees
+either the old pointer or the new one, not an invalid mix.
+
+
+
 
 
 
