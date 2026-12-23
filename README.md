@@ -11,7 +11,6 @@
 FIFO stands for "First-In, First-Out." It is a type of data structure or buffer in which the first data element added (the "first in") is the first one to be removed (the "first out"). This structure is commonly used in scenarios where order of operations is important.
 
 ## Synchronous FIFO
-## Synchronous FIFO
 
 - Synchronous FIFO is a FIFO buffer where both read and write operations are
   controlled by the **same clock**. It stores data temporarily and gives it out
