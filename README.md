@@ -36,7 +36,7 @@ flowchart LR
 ## Asynchronous FIFO
 - Async FIFO, or Asynchronous FIFO, is a FIFO buffer where the read and write operations are controlled by independent clock domains. This means that the writing process and the reading process are driven by different clocks, which are not synchronized. Async FIFOs are used to safely transfer data between these asynchronous clock domains.
 
-  ```mermaid
+ ```mermaid
 flowchart LR
     A[System A] -- write data --> F[Asynchronous FIFO] -- read data --> B[System B]
     CA([Clock A]) --> A
