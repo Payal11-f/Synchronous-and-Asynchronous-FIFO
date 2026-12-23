@@ -33,6 +33,10 @@ flowchart LR
   - **Peripheral interfaces:** queuing bytes inside a UART or SPI controller
     when both sides use the same clock.
 
+
+    <img width="388" height="166" alt="image" src="https://github.com/user-attachments/assets/449aff98-6f24-44e0-8f03-3852105f92f8" />
+
+
 ## Asynchronous FIFO
 - Async FIFO, or Asynchronous FIFO, is a FIFO buffer where the read and write operations are controlled by independent clock domains. This means that the writing process and the reading process are driven by different clocks, which are not synchronized. Async FIFOs are used to safely transfer data between these asynchronous clock domains.
 
