@@ -108,6 +108,9 @@ This design technique helps in accurately determining the full and empty conditi
 #### Gray code counter
 Gray code counters are used in FIFO design because they only allow one bit to change for each clock transition. This characteristic eliminates the problem associated with trying to synchronize multiple changing signals on the same clock edge, which is crucial for reliable operation in asynchronous systems.
 
+## References
+- [VLSI Verify](https://www.vlsiverify.com)
+
 
 
 
